@@ -10,6 +10,8 @@ import {
 	claudeCodeStdioCommand,
 	codexHttpCommand,
 	codexStdioCommand,
+	copilotCliHttpCommand,
+	copilotCliStdioCommand,
 	geminiCliHttpCommand,
 	geminiCliStdioCommand,
 	vscodeHttpCommand,
@@ -131,7 +133,7 @@ const defaultClaudePath = path.join(
 
 const CLIENTS: Record<string, ClientDefinition> = {
 	// -------------------------------------------------------------------------
-	// Command-based clients (5)
+	// Command-based clients (6)
 	// -------------------------------------------------------------------------
 	"claude-code": {
 		label: "Claude Code",
@@ -202,6 +204,21 @@ const CLIENTS: Record<string, ClientDefinition> = {
 			templates: {
 				stdio: codexStdioCommand,
 				http: codexHttpCommand,
+			},
+		},
+		transports: {
+			stdio: {},
+			http: { supportsOAuth: true },
+		},
+	},
+	"github-copilot": {
+		label: "Copilot CLI",
+		install: {
+			method: "command",
+			command: "copilot",
+			templates: {
+				stdio: copilotCliStdioCommand,
+				http: copilotCliHttpCommand,
 			},
 		},
 		transports: {

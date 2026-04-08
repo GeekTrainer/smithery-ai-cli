@@ -108,6 +108,7 @@ export function showPostInstallHint(client: string): void {
 		"claude-code": "Claude Code",
 		"gemini-cli": "Gemini CLI",
 		codex: "Codex",
+		"github-copilot": "Copilot CLI",
 	}
 
 	const label = cliClients[client]

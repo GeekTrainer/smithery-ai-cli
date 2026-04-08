@@ -90,3 +90,25 @@ export function codexStdioCommand(
 export function codexHttpCommand(name: string, url: string): string[] {
 	return ["mcp", "add", name, "--url", url]
 }
+
+/**
+ * Copilot CLI STDIO command template
+ * Generates: copilot mcp add --transport stdio <name> -- <command> [args...]
+ * Example: copilot mcp add --transport stdio airtable --env AIRTABLE_API_KEY=YOUR_KEY -- npx -y airtable-mcp-server
+ */
+export function copilotCliStdioCommand(
+	name: string,
+	command: string,
+	args: string[],
+): string[] {
+	return ["mcp", "add", "--transport", "stdio", name, "--", command, ...args]
+}
+
+/**
+ * Copilot CLI HTTP command template
+ * Generates: copilot mcp add --transport http <name> <url>
+ * Example: copilot mcp add --transport http upstash-context-7-mcp "https://server.smithery.ai/@upstash/context7-mcp/mcp"
+ */
+export function copilotCliHttpCommand(name: string, url: string): string[] {
+	return ["mcp", "add", "--transport", "http", name, url]
+}
